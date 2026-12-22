@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#153c77">
+    <meta name="description" content="Quét và chấm phiếu trắc nghiệm Form100 ngay trên thiết bị.">
+    <title>Form100 OMR - Quét và chấm phiếu</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">F100</span>
+        <div>
+          <h1>Form100 OMR</h1>
+          <p>Quét phiếu · Chấm điểm · Lưu trên thiết bị</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Các chức năng">
+        <button class="tab active" type="button" data-tab="scan">Quét & chấm</button>
+        <button class="tab" type="button" data-tab="manage">Đáp án & học sinh</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="scanTab" class="tab-panel active">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">MẪU FORM100 · 6 SBD · MÃ ĐỀ 3 SỐ · 100 CÂU</p>
+            <h2>Quét phiếu trả lời</h2>
+            <p>Đặt trọn phiếu trong khung hình, đủ bốn dấu đen ngoài cùng. Ảnh được xử lý ngay trên thiết bị.</p>
+          </div>
+          <div class="privacy-note"><span aria-hidden="true">●</span> Không tải ảnh lên máy chủ</div>
+        </div>
+
+        <div class="scan-layout">
+          <section class="card scan-card">
+            <div class="card-heading">
+              <div>
+                <h3>Thêm ảnh phiếu</h3>
+                <p>Ảnh rõ nét, không lóa và không bị cắt góc sẽ cho kết quả tốt nhất.</p>
+              </div>
+            </div>
+            <label class="upload-zone" for="scanInput">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong>Chọn ảnh phiếu</strong>
+              <span>JPG, PNG, WebP · Có thể chọn nhiều ảnh</span>
+              <input id="scanInput" type="file" accept="image/*" multiple>
+            </label>
+
+            <div class="camera-controls">
+              <button id="startCamera" class="button secondary" type="button">Mở camera</button>
+              <button id="captureFrame" class="button primary" type="button" disabled>Chụp và chấm</button>
+              <button id="stopCamera" class="button quiet" type="button" hidden>Dừng camera</button>
+            </div>
+            <div class="camera-frame" id="cameraFrame" hidden>
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <p>Giữ điện thoại thẳng, đảm bảo đủ bốn dấu đen ở gần bốn góc ảnh.</p>
+            </div>
+
+            <div class="scan-options">
+              <label for="darkThreshold">Độ nhạy nhận ô tô</label>
+              <div class="range-control">
+                <input id="darkThreshold" type="range" min="90" max="175" value="132">
+                <output id="thresholdValue" for="darkThreshold">132</output>
+              </div>
+              <p>Chỉ tăng nếu bút chì nhạt bị bỏ sót; giảm nếu chữ in trong ô bị nhận nhầm.</p>
+            </div>
+          </section>
+
+          <aside class="card guide-card">
+            <h3>Trước khi quét</h3>
+            <ol>
+              <li>Chọn hoặc tạo bộ đáp án ở tab <b>Đáp án & học sinh</b>.</li>
+              <li>Tô đậm một ô cho mỗi câu; dùng bút chì hoặc bút mực tối.</li>
+              <li>Chụp đủ bốn dấu đen lớn ngoài rìa phiếu.</li>
+              <li>Kiểm tra SBD, mã đề và các câu cảnh báo trước khi xuất điểm.</li>
+            </ol>
+            <div class="notice">
+              <b>Lưu ý</b>
+              <p>Đây là bản đầu dựa trên tọa độ của PDF mẫu. Hãy đối chiếu một số phiếu thật trước khi dùng chấm chính thức.</p>
+            </div>
+            <label class="threshold-help" for="darkThreshold">Ngưỡng nhận dạng: vùng xám đậm hơn ngưỡng này được tính là nét tô.</label>
+          </aside>
+        </div>
+
+        <section class="card results-card">
+          <div class="results-heading">
+            <div>
+              <h3>Kết quả đã quét <span id="resultCount" class="count-pill">0</span></h3>
+              <p>Các kết quả được lưu cục bộ trong trình duyệt này.</p>
+            </div>
+            <div class="result-actions">
+              <button id="exportResults" class="button secondary" type="button">Xuất CSV</button>
+              <button id="clearResults" class="button quiet danger-text" type="button">Xóa kết quả</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SBD</th>
+                  <th>Họ tên</th>
+                  <th>Mã đề</th>
+                  <th>Điểm</th>
+                  <th>Đúng</th>
+                  <th>Cảnh báo</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+          <p id="emptyResults" class="empty-state">Chưa có phiếu nào được quét.</p>
+        </section>
+      </section>
+
+      <section id="manageTab" class="tab-panel">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">DỮ LIỆU LƯU CỤC BỘ</p>
+            <h2>Bộ đáp án & danh sách học sinh</h2>
+            <p>Tạo một bộ đáp án cho mỗi mã đề in trên phiếu. Mỗi câu có trọng số bằng nhau.</p>
+          </div>
+        </div>
+
+        <div class="manage-layout">
+          <section class="card answer-card">
+            <div class="card-heading">
+              <div>
+                <h3>Thiết lập đáp án</h3>
+                <p>Chọn mã đề gồm đúng 3 chữ số và nhập tổng điểm của bài.</p>
+              </div>
+              <button id="newKey" class="button secondary" type="button">Bộ đáp án mới</button>
+            </div>
+            <form id="keyForm">
+              <div class="key-meta">
+                <label>Mã đề
+                  <input id="keyCode" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" placeholder="Ví dụ: 101" required>
+                </label>
+                <label>Tổng điểm
+                  <input id="maxScore" type="number" min="0.1" max="100" step="any" value="10" required>
+                </label>
+              </div>
+              <div class="paste-row">
+                <label for="pasteAnswers">Dán chuỗi đáp án (A–D), theo thứ tự từ câu 1</label>
+                <textarea id="pasteAnswers" rows="2" placeholder="Ví dụ: ABCDABCD... (tối đa 100 ký tự)"></textarea>
+                <button id="applyPastedAnswers" class="button quiet" type="button">Nạp vào bảng</button>
+              </div>
+              <div id="answerGrid" class="answer-grid" aria-label="Đáp án câu 1 đến câu 100"></div>
+              <div class="form-actions">
+                <span id="answerProgress" class="muted">0/100 câu đã nhập</span>
+                <button class="button primary" type="submit">Lưu bộ đáp án</button>
+              </div>
+            </form>
+            <div class="saved-keys">
+              <h4>Bộ đáp án đã lưu</h4>
+              <div id="keysList" class="saved-list"></div>
+            </div>
+          </section>
+
+          <section class="card students-card">
+            <div class="card-heading">
+              <div>
+                <h3>Danh sách học sinh</h3>
+                <p>Ghép tên vào kết quả theo SBD gồm 6 chữ số.</p>
+              </div>
+            </div>
+            <form id="studentForm" class="student-form">
+              <label>SBD (6 số)
+                <input id="studentId" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000123" required>
+              </label>
+              <label>Họ và tên
+                <input id="studentName" autocomplete="name" placeholder="Nguyễn Văn A" required>
+              </label>
+              <label>Lớp
+                <input id="studentClass" placeholder="10A1">
+              </label>
+              <button class="button primary" type="submit">Thêm học sinh</button>
+            </form>
+            <div class="student-tools">
+              <label class="button secondary file-button" for="studentCsv">Nhập CSV
+                <input id="studentCsv" type="file" accept=".csv,text/csv">
+              </label>
+              <button id="exportStudents" class="button quiet" type="button">Xuất danh sách</button>
+            </div>
+            <p class="csv-hint">CSV cần các cột: <code>sbd,name,class</code>.</p>
+            <div id="studentsList" class="saved-list students-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Form100 OMR</span>
+      <span>Ảnh và dữ liệu không rời khỏi thiết bị</span>
+    </footer>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <canvas id="workCanvas" hidden></canvas>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

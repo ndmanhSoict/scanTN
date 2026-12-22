@@ -1,0 +1,9 @@
+{
+  "name": "Form100 OMR - Quét và chấm phiếu",
+  "short_name": "Form100 OMR",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#153c77"
+}

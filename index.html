@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chấm phiếu TN</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="ScanTN">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1558b0">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme-init.js"></script>
+<script src="js/config.js"></script>
+</head><body class="vmain">
+<header><button id="mn0" title="Menu">☰</button><button id="bk" style="display:none">←</button><span id="ti">ScanTN - Chấm thi Trắc nghiệm<small class="slg">Chấm nhanh · Chính xác · Tiết kiệm thời gian</small><small class="slg verln">Version <span class="ver"></span></small></span><span id="ha"></span></header>
+<script>document.querySelectorAll('.ver').forEach(i=>i.textContent=APP_CONFIG.version)</script>
+<div id="dro"></div><div id="drp"></div>
+<div id="roBar" class="robar" hidden></div>
+<main>
+<section id="vMain" class="on"><div id="mmg"><button class="mmb c3" type="button" data-v="vHome"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M15 5.5h2.5A1.5 1.5 0 0 1 19 7v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V7a1.5 1.5 0 0 1 1.5-1.5H9"/><path d="m8.5 13 2.3 2.3L15.5 10.5"/></svg><span>Kiểm tra</span></button><button class="mmb c3" type="button" data-v="vPapers"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="9" cy="8" r="1.1"/><circle cx="13" cy="8" r="1.1"/><circle cx="9" cy="12" r="1.1"/><circle cx="13" cy="12" r="1.1"/><path d="M9 16.5h6"/></svg><span>Phiếu trả lời</span></button><button class="mmb c2" type="button" data-v="vClasses"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.2 4 2.2 4 4.8"/></svg><span>Lớp học</span></button><button class="mmb c2" type="button" data-v="vSamples"><svg viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="m9 12 5 6M14 12l-5 6"/></svg><span>Mẫu file Excel</span></button><button class="mmb c8" type="button" data-v="vShare"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Chia sẻ và nhận<br>dữ liệu</span></button><button class="mmb c8" type="button" data-v="vPhoto"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg><span>Chia sẻ<br>ảnh phiếu</span></button><button class="mmb c7" type="button" data-v="vLic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Kích hoạt</span></button></div><div class="verfoot"><button id="gearbtn" class="gearbtn" type="button" data-v="vSettings" title="Cài đặt" aria-label="Cài đặt"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M10.17 4.62 L10.33 1.94 L13.67 1.94 L13.83 4.62 L15.92 5.49 L17.93 3.70 L20.30 6.07 L18.51 8.08 L19.38 10.17 L22.06 10.33 L22.06 13.67 L19.38 13.83 L18.51 15.92 L20.30 17.93 L17.93 20.30 L15.92 18.51 L13.83 19.38 L13.67 22.06 L10.33 22.06 L10.17 19.38 L8.08 18.51 L6.07 20.30 L3.70 17.93 L5.49 15.92 L4.62 13.83 L1.94 13.67 L1.94 10.33 L4.62 10.17 L5.49 8.08 L3.70 6.07 L6.07 3.70 L8.08 5.49Z"/><circle cx="12" cy="12" r="3.1"/></svg></button><button class="cfbtn" id="cfopen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1 1 1 1 2M12 3c0 1 1 1 1 2"/></svg>Mời tác giả cafe</button></div></section>
+<section id="vHome"><div id="exl"></div></section>
+
+<section id="vClasses"><div id="cll"></div></section>
+
+<section id="vClass"><div class="tabs" id="tabs"><div class="tb on" data-t="e">KIỂM TRA</div><div class="tb" data-t="s">HỌC SINH</div></div><div id="csb" hidden style="margin-bottom:10px"><input id="csq" placeholder="Tìm theo tên bài…"></div><div id="ct"></div></section>
+
+<section id="vSettings"><div class="sset">
+<div class="sgh">Cài đặt nhận dạng</div>
+<div class="sti" id="sti-nd"><div class="stt">Nhận dạng ô tô</div><div class="mu" id="snd"></div></div>
+<div class="sti" id="sti-cs"><div class="stt">Độ nhạy nhận góc phiếu</div><div class="mu" id="scs"></div></div>
+<div class="sgh">Cài đặt bài chấm</div>
+<div class="sti swr" id="sti-w4"><div><div class="stt">Ghi đè bài cũ</div><div class="mu">Khi trùng số báo danh sẽ lấy bài chấm cuối cùng</div></div><span class="sw"><i></i><b></b></span></div>
+<div class="sti swr" id="sti-as"><div><div class="stt">Tự động quét</div><div class="mu">Bật: Chụp liên tục - Lưu ảnh - Chấm bài (khi dừng chụp)<br>Tắt: Chụp 1 bài - Chấm bài luôn</div></div><span class="sw"><i></i><b></b></span></div>
+<div class="sgh">Cài đặt hiển thị</div>
+<div class="sti swr" id="sti-sm"><div><div class="stt">Chế độ quét</div><div class="mu">Bật: Hiển thị ở "Chấm bài" và "Quét ảnh"</div></div><span class="sw"><i></i><b></b></span></div>
+<div class="sti swr" id="sti-cb"><div><div class="stt">Chấm bài</div><div class="mu">Bật: Hiển thị menu "Chấm bài" (camera) (đối với điện thoại)<br>Tắt: Ẩn menu "Chấm bài" (đối với Laptop)</div></div><span class="sw"><i></i><b></b></span></div>
+<div class="sti swr" id="sti-ma"><div><div class="stt">Mã đề, Số phách</div><div class="mu">Bật: Hiện Mã đề, Số phách trên file PDF (kết quả)</div></div><span class="sw"><i></i><b></b></span></div>
+<div class="sti" id="sti-xl"><div><div class="stt">Xem lại</div><div class="mu">Tắt mục nào thì mục đó sẽ ẩn khi xem chi tiết bài</div></div></div>
+<div class="sti" id="sti-ta"><div><div class="stt">Giao diện app</div><div class="mu">Ngôn ngữ, cỡ chữ, giao diện sáng/tối, màu nền và màu tiêu đề</div></div></div>
+<div class="sgh">Cập nhật</div>
+<div class="sti swr" id="sti-upd"><div><div class="stt">Kiểm tra bản mới</div><div class="mu" id="upv">Kiểm tra phiên bản mới của phần mềm</div><div id="updst" class="mu" style="display:none;margin-top:10px"></div></div><button class="btn" id="updbtn" type="button" style="width:auto;margin:0;padding:10px 20px;flex:none">Kiểm tra</button></div>
+</div></section>
+<section id="vNd"><div class="sset">
+ <div class="ndr"><div class="ndh"><b>Độ nhạt tối thiểu</b><span class="ndv" id="ndva">0.10</span></div><div class="ndb"><div class="ndsl"><input type="range" id="nd-a" min="0.05" max="0.30" step="0.01"><div class="ndlim"><span>0.05</span><span>0.30</span></div></div><div class="ndpv" id="ndpa"></div></div><div>Ô nhạt như thế này vẫn được nhận là tô.</div></div>
+ <div class="ndr"><div class="ndh"><b>Mức độ tô tối thiểu</b><span class="ndv" id="ndvb">0.15</span></div><div class="ndb"><div class="ndsl"><input type="range" id="nd-b" min="0.10" max="0.30" step="0.01"><div class="ndlim"><span>0.10</span><span>0.30</span></div></div><div class="ndpv" id="ndpb"></div></div><div>Ô tô ít như thế này vẫn được nhận là tô.</div></div>
+ <div class="ndr"><div class="ndh"><b>Độ nhạy tẩy xoá</b><span class="ndv" id="ndvc">0.60</span></div><div class="ndb"><div class="ndsl"><input type="range" id="nd-c" min="0.40" max="0.70" step="0.01"><div class="ndlim"><span>0.40</span><span>0.70</span></div></div><div class="ndpv" id="ndpc"></div></div><div>Trong một câu, ô nhạt hơn ô bên phải so với ô đậm nhất được coi là vết tẩy.</div></div>
+</div>
+<p class="mu" style="margin:14px 4px">Chỉ áp dụng cho bài quét mới. Giá trị mặc định là giá trị đã kiểm chứng. Tăng các giá trị để bỏ qua vết tẩy, nét mờ; giảm để nhận cả ô tô nhẹ. Ảnh chụp tối có thể mất nét bút chì nhạt.</p>
+<button class="btn g" id="ndreset" style="width:100%;margin:10px 0">Đặt lại</button></section>
+<section id="vCus"><div class="sset">
+<div style="padding:16px 20px;border-bottom:1px solid var(--ln)">
+<div class="sp" style="margin-top:4px">1. Ngôn ngữ hiển thị</div>
+<div class="rd" style="margin:10px 0 18px;flex-wrap:wrap;gap:18px"><label><input type="radio" name="clang" value="vi">Tiếng Việt</label><label><input type="radio" name="clang" value="en">English</label></div>
+<div class="sp">2. Cỡ chữ</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 18px"><button class="cb" id="fzm" style="font-size:15px">A−</button><span id="fzv" style="min-width:76px;text-align:center;font-size:18px;font-weight:600">100%</span><button class="cb" id="fzp" style="font-size:20px">A+</button></div>
+<div class="sp">3. Giao diện</div>
+<div class="rd" style="margin:10px 0 18px;flex-wrap:wrap;gap:18px"><label><input type="radio" name="cthm" value="sys">Theo máy</label><label><input type="radio" name="cthm" value="light">Sáng</label><label><input type="radio" name="cthm" value="dark">Tối</label></div>
+<div class="sp">4. Màu nền app</div>
+<div class="mu" style="margin:6px 0 12px">Chọn màu bằng bảng màu bên dưới. Chữ và viền sẽ tự đổi để dễ đọc.</div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><input type="color" id="bgc" style="width:56px;height:44px;border:1px solid var(--ln);border-radius:10px;padding:2px;background:var(--cd);cursor:pointer"><span>Bảng màu tuỳ chọn</span></div>
+<button class="btn g" id="bgr" style="margin:6px 0 0">Về màu mặc định</button>
+<div class="sp" style="margin-top:20px">5. Màu tiêu đề và nút</div>
+<div class="mu" style="margin:6px 0 12px">Đổi màu thanh menu trên cùng, nút bấm và nút nổi. Nên chọn màu đậm để chữ trắng đọc rõ.</div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><input type="color" id="acc" style="width:56px;height:44px;border:1px solid var(--ln);border-radius:10px;padding:2px;background:var(--cd);cursor:pointer"><span>Bảng màu tuỳ chọn</span></div>
+<button class="btn g" id="acr" style="margin:6px 0 0">Về màu mặc định</button>
+</div>
+</div></section><section id="vXemLai"><div class="sset"><div style="padding:16px 20px;border-bottom:1px solid var(--ln)"><div class="sp" style="margin-top:4px">Mục hiển thị trong bài kiểm tra</div><div class="mu" style="margin:4px 0 6px">Tắt mục nào thì mục đó sẽ ẩn khi xem chi tiết bài.</div></div>
+<div class="sti swr" id="cs-img"><div><div class="stt">Ảnh phiếu đã chấm</div></div><span class="sw"><i></i><b></b></span></div>
+<div class="sti swr" id="cs-tot"><div><div class="stt">Tổng điểm</div></div><span class="sw"><i></i><b></b></span></div>
+<div class="sti swr" id="cs-part"><div><div class="stt">Điểm chi tiết từng phần</div></div><span class="sw"><i></i><b></b></span></div>
+<div class="sti swr" id="cs-warn"><div><div class="stt">Cảnh báo trên phiếu</div></div><span class="sw"><i></i><b></b></span></div>
+</div></section>
+<section id="vNew"><div class="cd">
+ <div class="hr"><span class="hh">1. Tên bài</span><input id="nn" placeholder="Nhập tên bài"></div>
+ <div class="hr" style="margin-top:18px"><span class="hh">2. Chọn phiếu có mã đề</span><span class="rd"><label><input type="radio" name="md" value="3">3 số</label><label><input type="radio" name="md" value="4" checked>4 số</label></span></div>
+ <div class="row" style="margin-top:8px"><select id="lt"></select></div>
+ <div class="hr" style="margin-top:10px"><span class="hh">Kiểu phiếu</span><span class="rd"><label style="color:var(--bad);font-weight:600"><input type="radio" name="pm" value="cut">Cắt phách</label><label style="color:var(--ok);font-weight:600"><input type="radio" name="pm" value="full" checked>Đầy đủ</label></span></div>
+ <div class="mu" id="pmnote" hidden style="margin-top:4px">Khi sửa bài, kiểu phiếu được cố định. Đổi mã đề / loại phiếu thì các bài đã chấm tự động cập nhật theo.</div>
+ <div class="hh">3. Lớp</div><select id="lp"></select>
+ <div class="hh">4. Ngày tạo</div><input id="nd" type="date">
+ <div class="hh">5. Cấu trúc đề</div>
+ <div class="sp">Phần I (nhiều lựa chọn)</div><div class="mu">Nhập 0 nếu không có</div><div class="g2"><div><label class="f">Số câu (≤40)</label><input id="n1" type="number" placeholder="Số câu" value="18"></div><div><label class="f">Tổng điểm</label><input id="t1" type="number" step="any" value="4.5"></div></div>
+ <div class="sp">Phần II (đúng/sai)</div><div class="mu">Nhập 0 nếu không có</div><label class="f">Số câu (≤8)</label><input id="n2" type="number" placeholder="Số câu" value="4">
+ <div class="g2"><div><label class="f">Điểm đúng 1 ý</label><input id="a1" type="number" step="any" value="0.1"></div><div><label class="f">Điểm đúng 2 ý</label><input id="a2" type="number" step="any" value="0.25"></div><div><label class="f">Điểm đúng 3 ý</label><input id="a3" type="number" step="any" value="0.5"></div><div><label class="f">Điểm đúng 4 ý</label><input id="a4" type="number" step="any" value="1"></div></div>
+ <div class="sp">Phần III (điền số)</div><div class="mu">Nhập 0 nếu không có</div><div class="g2"><div><label class="f">Số câu (≤6)</label><input id="n3" type="number" placeholder="Số câu" value="6"></div><div><label class="f">Tổng điểm</label><input id="t3" type="number" step="any" value="1.5"></div></div>
+ <div style="display:none"><div class="hh">6. Nhập bảng ánh xạ</div>
+ <div style="display:flex;gap:8px;align-items:center"><label class="btn g" style="margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><input id="fmp" type="file" accept=".csv,text/csv" style="display:none"><span id="fmpn">— Để trống —</span></label><button class="btn g" id="fmpx" type="button" style="margin:0" hidden>✕</button></div>
+ <div class="mu" style="margin-top:4px">Chọn file <b style="color:var(--bad)">mapping.csv</b> trong thư mục đề đảo!!!</div></div>
+ <div style="text-align:right;margin-top:18px;font-size:18px">Tổng điểm: <b class="sc" id="tot" style="font-size:28px">0</b></div>
+ <div style="text-align:center;margin-top:14px"><button class="btn" id="cr" style="display:inline-block;padding:12px 60px;margin:0">Tạo bài</button></div></div></section>
+<section id="vPick"><div id="pkl"></div></section>
+
+<section id="vMenu"><div id="mn"></div></section>
+
+<section id="vKey"><div id="kb"></div><div id="kold" style="display:none"><label><input id="fx" type="file" accept=".xlsx,.xls,.csv"></label><label><input id="fmap" type="file" accept=".csv,.xlsx"></label><button id="qimg" type="button"></button><button id="qscan" type="button"></button><button id="sk" type="button"></button><button id="dka" type="button"></button></div></section>
+<section id="vKeyEd"><div class="ketop"><button class="kbt" id="keb" aria-label="Quay lại"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button class="kbt" id="kes" aria-label="Lưu"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM15 9H5V5h10v4z"/></svg></button><div class="ketit"><div style="font-size:26px">Mã đề</div><div id="kecode" style="font-size:22px;letter-spacing:2px"></div></div></div><div class="ketabs"><div class="kt on" data-t="m">MÃ ĐỀ</div><div class="kt" data-t="a">TRẢ LỜI</div></div><div id="kce" class="ke"></div></section>
+
+<section id="vScan">
+ <div class="cd" id="bm">
+  <div class="hr"><span class="hh" style="margin:0;font-size:16px">Chế độ quét</span><span class="rd"><label><input type="radio" name="sb" value="all" checked>Tất cả</label><label><input type="radio" name="sb" value="code">Theo mã đề</label></span></div>
+  <div id="bmx" hidden>
+   <p class="mu" style="margin:8px 0 6px">Chia bài thành từng chồng theo mã đề, chọn mã đề rồi quét cả chồng. Mọi phiếu quét được sẽ tự gán mã đề đã chọn và vẫn nằm chung trong danh sách của bài.</p>
+   <div id="bmch"></div>
+   <div class="mu" id="bmst"></div>
+   <button class="btn g" id="bmnx" style="margin:8px 0 0">Xong mã đề này → mã đề tiếp theo ›</button>
+  </div>
+  <div id="rmx" hidden>
+   <p class="mu" style="margin:8px 0 0">Nhập số phòng (hoặc tên phòng) trước khi quét. Mọi phiếu quét tiếp theo sẽ tự gán vào phòng này. Quét xong một phòng, bấm "Xong" rồi nhập phòng tiếp theo.</p>
+   <input id="rmin" placeholder="VD: Phòng 1" autocomplete="off" enterkeyhint="done">
+   <div id="rmch"></div>
+   <div class="mu" id="rmst"></div>
+   <button class="btn g" id="rmnx" style="margin:8px 0 0">Xong phòng này → phòng tiếp theo ›</button>
+  </div>
+ </div>
+  <div class="scr"><label class="scb" title="Quét ảnh (chọn nhiều ảnh)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7"/><path d="m4 18 4.5-5 3 3.5 2-2.5L19 18"/><circle cx="17" cy="7" r="3.2"/><path d="m19.4 9.4 2.1 2.1"/></svg><input id="ff" type="file" accept="image/*" multiple></label><button class="scb" id="bdir" type="button" title="Chọn thư mục chứa ảnh" aria-label="Chọn thư mục chứa ảnh"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg></button><button class="scb" id="scqr" type="button" hidden title="Quét QR - nhận ảnh" aria-label="Quét QR - nhận ảnh"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/></svg></button><input id="fdir" type="file" webkitdirectory multiple></div>
+ <input id="fc" type="file" accept="image/*" capture="environment">
+  <p class="mu" id="sm"></p>
+  <div id="lg"></div>
+ <div class="cd" id="last" hidden style="margin-top:12px"><div class="sc" id="lsc"></div><div class="mu" id="lin"></div><div id="lw" style="margin:6px 0"></div><img id="lim"><button class="btn g" id="lop" style="margin-top:8px">Xem / sửa bài này</button></div>
+</section>
+
+<section id="vList"><div class="row" style="display:none"><button class="btn g" id="xp">Xuất PDF tổng hợp</button><button class="btn g" id="xe">Xuất Excel bảng điểm</button></div><div id="ls"></div></section>
+
+<section id="vDet"><div class="cd"><div class="row" style="align-items:center"><button class="btn g" id="pv" style="margin:0">‹ Trước</button><div class="mu" id="pos" style="text-align:center"></div><button class="btn g" id="nx" style="margin:0">Sau ›</button></div><p class="mu" style="margin:4px 0 8px;text-align:center">Vuốt trái/phải để chuyển bài</p><div class="sc" id="dsc"></div><div class="mu" id="ddt"></div><div class="er" id="dw" style="margin-top:6px"></div></div>
+ <div class="cd"><canvas id="cv" width="1010" height="980"></canvas>
+  <p class="mu">Chạm vào ô tròn ở Phần I, II để tô/bỏ tô. Xanh: đúng · Đỏ: sai · Cam: chưa có đáp án · Nét đứt xanh dương: đáp án đúng · Nền vàng: câu chưa tô hoặc tô sai quy định · Gạch đỏ: câu/ý sai · Số câu viền xanh dương: câu bạn đã sửa tay (được giữ lại khi đổi phiếu mẫu).</p></div>
+ <div class="cd"><div id="dppw" hidden><label class="f">Phiếu mẫu dùng để đọc ảnh này (chọn lại nếu đọc sai)</label><select id="dpp"></select></div><button class="btn g" id="dmanx" hidden style="margin:6px 0 8px">↺ Xoá các câu sửa tay (<span id="dmann">0</span> câu)</button><label class="f">Họ và tên</label><input id="dname" placeholder="Họ và tên"><div class="row"><div><label class="f">Số báo danh</label><input id="dsbd"></div><div><label class="f">Mã đề</label><select id="dmad"></select></div></div><label class="f">Số phòng</label><input id="droom" placeholder="Số phòng (không bắt buộc)" autocomplete="off">
+  <div id="ed"></div><p class="mu">Chạm vào ô A/B/C/D hoặc Đ/S để chọn, chạm lại để bỏ chọn. Vòng vàng ở số câu: câu chưa tô hoặc tô nhiều ô. Phần III nhập số (VD -1,5).</p></div>
+ <button class="btn r" id="dd">Xoá bài này</button></section>
+
+<section id="vSamples"><div class="mmg2"><button class="mmb c3" id="sa" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg><span>Đáp án</span></button><button class="mmb c2" id="ss" type="button"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.2 4 2.2 4 4.8"/></svg><span>Danh sách<br>học sinh</span></button></div></section>
+
+<section id="vPapers"><div class="tabs" id="ptabs"><div class="tb on" data-g="tn">Mã đề 4 số</div><div class="tb" data-g="qm">Mã đề 3 số</div></div>
+ <div class="pg" id="pgrid"></div><div style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:18px;flex-wrap:wrap"><button class="btn g" id="gsave" style="margin:0" title="Lưu lại toàn bộ phiếu hiện tại">🔄 Đồng bộ</button><button class="btn g" id="grst" title="Khôi phục về lần lưu gần nhất" style="margin:0">↺ Khôi phục</button><button class="btn g" id="glock" title="Khoá / mở khoá phiếu, đổi mật khẩu" style="margin:0">🔒</button></div><div style="color:#d32f2f;font-weight:700;font-size:14px;line-height:1.5;text-align:center;padding:0 10px;margin-top:14px">Cần mẫu phiếu mới? Gửi phiếu (*.PDF) hoặc ảnh (*.PNG, *.JPG) - RÕ NÉT NHẤT có thể !!!</div><div style="color:#d32f2f;font-weight:700;font-size:14px;line-height:1.5;text-align:center;padding:0 10px;margin-top:0">Admin sẽ gửi lại file (*.json) sớm nhất để bạn nhập vào phần mềm.</div><div style="text-align:center;margin-top:10px"><a href="https://zalo.me/0987942914" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:14px;background:linear-gradient(135deg,#0068ff,#2b8cff);color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(0,104,255,.3)"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="700" font-family="Arial,sans-serif" fill="#0068ff">Zalo</text></svg><span>Nhắn Zalo cho Admin</span></a></div></section>
+<section id="vShare"><div class="mmg2"><button class="mmb c3" id="shd" type="button"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Chia sẻ dữ liệu</span></button><button class="mmb c2" id="rcv" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19h16"/></svg><span>Nhận dữ liệu</span></button></div></section><section id="vPhoto"><div class="mmg2"><button class="mmb c3" id="psh" type="button"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>Chia sẻ</span></button><button class="mmb c2" id="pqr" type="button"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/></svg><span>Nhận ảnh phiếu</span></button></div><div style="color:#d32f2f;font-weight:600;text-align:center;margin:12px 8px">Lưu ý: Hai thiết bị phải kết nối cùng một mạng (Wi-Fi, LAN...).</div><div style="margin:6px 0 0"><div class="cd" style="display:flex;align-items:center;gap:10px;margin:0"><div style="flex:1;min-width:0"><div class="mu">Bài đang nhận ảnh</div><div id="pcn" style="font-weight:600;word-break:break-word"></div></div><button class="btn g" id="pchg" type="button" style="margin:0;flex:none;padding:10px 14px">Đổi bài</button></div></div></section>
+<section id="vLic"><div class="cd" id="licst"></div><div class="cd"><div class="lt">Mã thiết bị</div><div class="licid" id="licid">----</div><div class="mu">Gửi mã này cho Admin để nhận <b style="color:#d32f2f">KEY</b> kích hoạt <span style="color:#d32f2f">(không cần internet)</span>.</div><div class="licbt"><button class="btn" id="liccp" type="button">Sao chép</button><button class="btn b2" id="licsh" type="button">Chia sẻ</button></div></div><div class="cd"><div class="lt">Nhập KEY kích hoạt</div><textarea id="lickey" rows="4" placeholder="Dán KEY do Admin gửi (bắt đầu bằng CT1.)" autocomplete="off" spellcheck="false"></textarea><div class="mu" id="licmsg"></div><button class="btn" id="licgo" type="button">Kích hoạt</button></div><div class="cd" id="liccon"><div class="lt">Liên hệ Admin<br><span style="color:#d32f2f;background:#ffeb3b;padding:1px 10px;border-radius:6px">nhận KEY (miễn phí)!!!</span></div><div class="mu">Gửi Mã thiết bị cho Admin qua Zalo, Admin sẽ gửi lại KEY để bạn nhập ở trên.</div><div class="licid" style="font-size:20px;margin:8px 0">Zalo: 0987 942 914</div><a class="btn zl" id="liczl" href="https://zalo.me/0987942914" target="_blank" rel="noopener">💬 Nhắn Zalo cho Admin<br><span style="font-size:13px;font-weight:500;opacity:.95">(Tự copy Mã thiết bị)</span></a></div></section>
+
+
+<section id="vStat"><div class="cd" id="st"></div></section>
+<section id="vStat2"><div id="st2"></div></section>
+</main>
+<button class="fab" id="fab" hidden title="Thêm">+</button>
+<input id="fimp" type="file">
+<div id="md" hidden></div>
+<input id="pc2" type="file" accept="image/*">
+<div id="capS" hidden><div class="cap-top"><button class="cap-round l" id="capB" title="Quay lại" hidden>&#8592;</button><div class="cap-row"><div class="cap-btns"><button class="cap-round" id="capEd" title="Sửa: lưu phiếu và mở xem chi tiết" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button class="cap-round" id="capSv" title="Lưu phiếu và chụp phiếu tiếp theo" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></button></div><div class="cap-info"><div class="cap-md" id="capMd"></div><div class="cap-sbd" id="capSbd"></div></div></div><div class="cap-sc" id="capSc"></div></div><div class="cap-body"><canvas id="capCv"></canvas><p id="capNo" class="mu" style="text-align:center" hidden></p></div></div><div id="camov" hidden><div id="camtop" hidden><div id="camseg"><button type="button" data-m="all">Tất cả</button><button type="button" data-m="code">Theo mã đề</button></div><select id="camsb" title="Chọn mã đề"></select><div id="camrm"><input id="camrin" placeholder="VD: Phòng 1" autocomplete="off" enterkeyhint="done"><button type="button" id="camrnx">Xong ›</button></div></div><div id="camstage"><video id="camv" autoplay playsinline muted></video><div id="camg"><div id="camb"></div></div></div><div id="camlv" style="text-align:center;padding:6px;font:700 14px system-ui;color:#fa0" hidden></div><div id="camst" style="color:#fff;text-align:center;padding:8px;font:600 14px system-ui" hidden></div></div>
+
+
+<div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-label="Mời tác giả cà phê">
+<div class="cfbox">
+<button class="cfx" id="cfx" type="button" aria-label="Đóng">×</button>
+<div class="cfl">
+<div class="cfh"><div class="cfi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1 1 1 1 2M12 3c0 1 1 1 1 2"/></svg></div><div><h3>☕ Mời em một ly cà phê</h3><div class="cfsub">Lời nhắn từ em</div></div></div>
+<p>Phần mềm này em làm ra để giúp thầy cô bớt thời gian chấm bài, dành thêm thời gian cho học sinh.</p>
+<p>Nếu phần mềm giúp ích được cho thầy cô, một ly cà phê sẽ là động lực lớn để em tiếp tục cải thiện.</p>
+<p>Thầy cô cần hỗ trợ khi sử dụng, vui lòng nhắn Zalo cho em: <b>0987.942.914</b></p>
+<p class="cfthx">Em xin chân thành cảm ơn thầy cô đã đồng hành cùng em! ❤️</p>
+<p class="cfnote">Việc ủng hộ hoàn toàn tự nguyện, không ảnh hưởng đến quyền sử dụng phần mềm.</p>
+</div>
+<div class="cfr">
+<div class="cfqr"><img src="assets/qr-chuyen-khoan.png" alt="Mã QR chuyển khoản"></div>
+<div class="cfcap">Quét mã bằng ứng dụng ngân hàng bất kỳ · VietQR</div>
+<div class="cfbank">
+<div><span>Ngân hàng</span><b>Ngân hàng Quân đội (MB)</b></div>
+<div><span>Chủ tài khoản</span><b>HOANG THUONG HAI</b></div>
+<div><span>Số tài khoản</span><b><span id="cfacc" style="color:#fff">2300119889007</span><button class="cfcp" id="cfcp" type="button">Chép</button></b></div>
+<div><span>Nội dung CK</span><b><span id="cfnd" style="color:#fff">CAFE CHAMTHI</span><button class="cfcp" id="cfcp2" type="button">Chép</button></b></div>
+</div>
+</div>
+</div>
+</div>
+<script src="data/seed-meta.js"></script>
+<script src="data/seed-imgs.js"></script>
+<script src="data/templates.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/i18n-en.js"></script>
+<script src="js/hoist.js"></script>
+<script src="js/core.js"></script>
+<script src="js/students.js"></script>
+<script src="js/scan-room.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/layout-pdf.js"></script>
+<script src="js/share-data.js"></script>
+<script src="js/papers-lock.js"></script>
+<script src="js/answers-qr.js"></script>
+<script src="js/qr-tools.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/license.js"></script>
+<script src="js/update.js"></script>
+<script src="js/custom.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/donate.js"></script>
+<script src="js/goc.js"></script>
+<script src="js/pwa.js"></script>
+</body></html>
